@@ -1,7 +1,7 @@
 {
   "name": "Legion Controls",
   "author": "J.P. Zivalich",
-  "flags": ["_root"],
+  "flags": ["root"],
   "api_version": 1,
   "publish": {
     "tags": ["root", "battery", "legion-go"],
