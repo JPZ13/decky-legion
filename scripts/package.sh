@@ -7,6 +7,15 @@ cd "$(dirname "$0")/.."
 target=x86_64-unknown-linux-musl
 stage=out/decky-legion
 
+# Decky shows the version from package.json, so a release tag must match it.
+if [[ "${GITHUB_REF_TYPE:-}" == tag ]]; then
+  version=$(node -p 'require("./package.json").version')
+  if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+    echo "tag $GITHUB_REF_NAME does not match package.json version $version" >&2
+    exit 1
+  fi
+fi
+
 cargo test --locked --manifest-path backend/Cargo.toml
 cargo build --release --locked --target "$target" --manifest-path backend/Cargo.toml
 pnpm install --frozen-lockfile

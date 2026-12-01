@@ -66,7 +66,8 @@ pub fn status(host: &Host) -> Result<Status, String> {
     }
 }
 
-/// Sets the limit, then reads it back so the caller sees what the firmware holds.
+/// Sets the limit, then reads it back. acpi_call reports a failed set only
+/// in its reply text, so the read-back is the check that the write worked.
 pub fn set(host: &Host, enabled: bool) -> Result<Status, String> {
     match find_interface(host)? {
         Interface::ChargeTypes(path) => write_charge_types(&path, enabled)?,
@@ -74,7 +75,14 @@ pub fn set(host: &Host, enabled: bool) -> Result<Status, String> {
             acpi_call(&path, &acpi_set_command(enabled))?;
         }
     }
-    status(host)
+    let status = status(host)?;
+    if status.enabled != enabled {
+        return Err(format!(
+            "firmware still reports the limit {} after the write",
+            if status.enabled { "on" } else { "off" }
+        ));
+    }
+    Ok(status)
 }
 
 fn find_interface(host: &Host) -> Result<Interface, String> {
