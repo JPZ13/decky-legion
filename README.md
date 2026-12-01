@@ -7,8 +7,7 @@ It starts with one setting: the firmware's 80% battery charge limit.
 
 On Windows, Lenovo's Legion Space app controls firmware settings such as the charge limit, fan curves, and the power LED.
 SteamOS has no built-in controls for these.
-[Handheld Daemon](https://github.com/hhd-dev/hhd) and several Decky plugins already cover much of this.
-This project tries a narrower design for one use case: a Legion Go that stays docked as a living room machine, where the battery sits at full charge for weeks.
+This plugin adds them to the Decky Quick Access menu, one setting at a time.
 
 ## Goals
 
@@ -52,9 +51,12 @@ devenv shell -- ./scripts/package.sh
 
 The script runs the tests and writes `out/decky-legion.zip`.
 
-## Credits
+## References
 
-The WMI method and feature ID for the charge limit come from [Handheld Daemon](https://github.com/hhd-dev/hhd).
+- [Handheld Daemon](https://github.com/hhd-dev/hhd): hardware support for Linux handhelds. The charge limit's WMI method and feature ID come from its Lenovo driver.
+- [LegionGoRemapper](https://github.com/aarron-lee/LegionGoRemapper): Decky plugin for Legion Go controller remapping, LEDs, and more.
+- [Legion Center](https://github.com/InnoVision-Games/legion-center): Decky plugin for Legion Go remapping, fan curves, power LED, and charge limit.
+- [Legion Go Charge Limit](https://github.com/MavrexSoftware/Decky-Legion-Go-Charge-Limit): Decky plugin with an 80% charge limit toggle.
 
 ## License
 
