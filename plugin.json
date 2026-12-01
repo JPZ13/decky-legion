@@ -1,0 +1,11 @@
+{
+  "name": "Legion Controls",
+  "author": "J.P. Zivalich",
+  "flags": ["_root"],
+  "api_version": 1,
+  "publish": {
+    "tags": ["root", "battery", "legion-go"],
+    "description": "Legion Go hardware controls, starting with the 80% battery charge limit.",
+    "image": "https://opengraph.githubassets.com/1/JPZ13/decky-legion"
+  }
+}

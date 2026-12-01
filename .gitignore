@@ -1,0 +1,7 @@
+.devenv*
+devenv.local.nix
+.direnv
+node_modules/
+dist/
+out/
+backend/target/
